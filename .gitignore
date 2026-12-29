@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+/data/
+/outputs/
+*.csv
+*.log
+*.pth
+!weights/*_FREQ-DEIMv2-Pico.pth
