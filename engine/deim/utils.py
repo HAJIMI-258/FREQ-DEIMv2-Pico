@@ -124,7 +124,6 @@ def deformable_attention_core_func_v2(\
             # n * m, seq, n, 2
             sampling_coord = (sampling_grid_l * torch.tensor([[w, h]], device=value_l.device) + 0.5).to(torch.int64)
 
-            # FIX ME? for rectangle input
             sampling_coord = sampling_coord.clamp(0, h - 1)
             sampling_coord = sampling_coord.reshape(bs * n_head, Len_q * num_points_list[level], 2)
 

@@ -86,8 +86,7 @@ class _FrequencyGate(nn.Module):
         )
         logits = self.expand(F.silu(self.reduce(pooled)))
         weights = logits.reshape(logits.shape[0], 2, low.shape[1], 1, 1).softmax(dim=1)
-        # Multiplication by two keeps each branch's initial scale unchanged
-        # because the zero-initialized gate starts at exactly 0.5 / 0.5.
+        # Double the initial 0.5 gate weights to preserve branch scale.
         return 2.0 * weights[:, 0] * low, 2.0 * weights[:, 1] * high
 
 
@@ -197,9 +196,7 @@ class FrequencyAdaptiveLiteEncoder(nn.Module):
         self.fpn_block = copy.deepcopy(fuse_block)
         self.pan_block = copy.deepcopy(fuse_block)
 
-        # Frequency-preserving P3 -> P4 detail path.  LH/HL are converted to
-        # an orientation-stable magnitude, which is invariant to swapping the
-        # horizontal and vertical axes; HH retains diagonal edge energy.
+        # Combine LH and HL magnitudes and retain HH for diagonal edges.
         self.haar = HaarDownsample()
         self.low_proj = ConvNormLayer_fuse(
             in_channels[0], hidden_dim, 1, 1, act=act

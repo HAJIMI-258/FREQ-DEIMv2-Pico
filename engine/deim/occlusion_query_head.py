@@ -39,9 +39,7 @@ class OcclusionAwareQueryHead(nn.Module):
         self.cls_gain = nn.Parameter(torch.tensor(float(gain_init)))
         self.box_gain = nn.Parameter(torch.tensor(float(gain_init)))
 
-        # Start from a constant mostly-visible prior.  The CutMix visibility
-        # loss, rather than random initialization, must create the first
-        # query-dependent visibility signal.
+        # Initialize queries with a shared high-visibility prior.
         nn.init.zeros_(self.visibility.weight)
         nn.init.constant_(
             self.visibility.bias,
@@ -60,9 +58,7 @@ class OcclusionAwareQueryHead(nn.Module):
         visibility_logits = self.visibility(hidden).squeeze(-1)
         cls_delta, box_delta = self.compensation(hidden).chunk(2, dim=-1)
 
-        # Detaching only the gate prevents the detection objective from
-        # collapsing visibility toward zero merely to enlarge compensation.
-        # The visibility predictor itself is learned from known CutMix ratios.
+        # Detach the gate so only CutMix supervision trains visibility.
         missing = (1.0 - visibility_logits.sigmoid()).detach().unsqueeze(-1)
         cls_queries = queries + torch.tanh(self.cls_gain) * missing * cls_delta
         box_queries = queries + torch.tanh(self.box_gain) * missing * box_delta

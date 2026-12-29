@@ -62,4 +62,4 @@ model.eval()
 
 ## License
 
-The [DEIMv2 license](LICENSE.md) permits non-commercial use. Changes to the [upstream code](https://github.com/Intellindust-AI-Lab/DEIMv2) cover frequency-adaptive encoding, image-conditioned prototype classification, visibility-gated query compensation, box-aware CutMix and the training configurations for both datasets.
+The [DEIMv2 license](LICENSE.md) permits non-commercial use. Modifications to [DEIMv2](https://github.com/Intellindust-AI-Lab/DEIMv2) include frequency-adaptive encoding, image-conditioned prototype classification, visibility-gated query compensation, box-aware CutMix and two dataset configurations.

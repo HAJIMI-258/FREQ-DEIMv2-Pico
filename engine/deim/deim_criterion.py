@@ -481,7 +481,6 @@ class DEIMCriterion(nn.Module):
                     l_dict = {k + '_dn_pre': v for k, v in l_dict.items()}
                     losses.update(l_dict)
 
-        # For debugging Objects365 pre-train.
         losses = {k:torch.nan_to_num(v, nan=0.0) for k, v in losses.items()}
         if self.occlusion_visibility_weight > 0:
             visibility_loss = self.loss_occlusion_visibility(
